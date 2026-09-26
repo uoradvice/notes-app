@@ -49,6 +49,9 @@ export default function CreateNoteForm({onSubmit}: Props) {
         if (currentTags.length > 5) {
             setTagsError("You can only add 5 tags")
             hasError = true
+        } else if (currentTags.length < 1) {
+            setTagsError("You must add at least 1 tag");
+            hasError = true
         }
 
         if (hasError) {
