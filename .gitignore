@@ -1,0 +1,13 @@
+# корень репозитория semestr-3
+.DS_Store
+gitlab-tocken.txt
+git-conflicts
+# секреты / локальные настройки
+.env
+.env.*
+!.env.example
+# кэш сборки Vite / TypeScript / ESLint
+*.tsbuildinfo
+.eslintcache
+# покрытие тестами, если появится
+coverage
