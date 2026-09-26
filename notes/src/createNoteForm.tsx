@@ -1,5 +1,7 @@
-import {useState} from "react";
+import {useState} from "react"
+import type {FormEvent} from "react"
 import type {Note} from "./types"
+import styles from "./CreateNoteForm.module.css"
 
 interface Props {
     onSubmit: (note: Note) => void
@@ -10,72 +12,155 @@ export default function CreateNoteForm({onSubmit}: Props) {
     const [titleError, setTitleError] = useState("")
 
     const [content, setContent] = useState("")
+    const [contentError, setContentError] = useState("")
+
     const [hidden, setHidden] = useState(false)
 
-    const [tags, setTags] = useState<string>("")
-    const [tagsError, setTagsError] = useState("");
+    const [tags, setTags] = useState("")
+    const [tagsError, setTagsError] = useState("")
 
-
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
 
         const currentTitle = title.trim()
+        const currentContent = content.trim()
+
+        setTitleError("")
+        setContentError("")
+        setTagsError("")
+
+        let hasError = false
+
         if (currentTitle.length === 0) {
             setTitleError("Title is required")
-            return
+            hasError = true
         }
 
-        const currantTags = tags
+        if (currentContent.length === 0) {
+            setContentError("Content is required")
+            hasError = true
+        }
+
+        const currentTags = tags
             .split(",")
-            .map(tag => tag.trim())
-            .filter(tag => !!tag)
-        if (currantTags.length > 5){
+            .map((tag) => tag.trim())
+            .filter((tag) => !!tag)
+
+        if (currentTags.length > 5) {
             setTagsError("You can only add 5 tags")
+            hasError = true
+        }
+
+        if (hasError) {
             return
         }
 
         const note: Note = {
             id: Date.now().toString(),
-            title,
-            content: "",
+            title: currentTitle,
+            content: currentContent,
             createdAt: new Date(),
-            hidden: false,
-            tags: currantTags
+            hidden,
+            tags: currentTags,
         }
+
         onSubmit(note)
 
         setTitle("")
         setTitleError("")
 
         setContent("")
+        setContentError("")
+
         setHidden(false)
 
         setTags("")
         setTagsError("")
-
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <div>
-                <input type="text" placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)}/>
-                {titleError && <p>{titleError}</p>}
-            </div>
-            <div>
-                <textarea placeholder="Content" value={content} onChange={(e) => setContent(e.target.value)}></textarea>
-            </div>
-            <div>
-                <input type="text" placeholder="Tags" value={tags}
-                       onChange={(e) => setTags(e.target.value)}/>
-                {tagsError && <p>{tagsError}</p>}
-            </div>
-            <div>
-                <label>
-                    <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)}/>
-                    Hidden
+        <form className={styles.form} onSubmit={handleSubmit}>
+            <div className={styles.field}>
+                <label className={styles.label} htmlFor="title">
+                    Title
                 </label>
+
+                <input
+                    id="title"
+                    className={styles.input}
+                    type="text"
+                    placeholder="Enter note title"
+                    value={title}
+                    onChange={(e) => {
+                        setTitle(e.target.value)
+                        setTitleError("")
+                    }}
+                />
+
+                {titleError && (
+                    <p className={styles.error}>{titleError}</p>
+                )}
             </div>
-            <button type="submit">Add Note</button>
+
+            <div className={styles.field}>
+                <label className={styles.label} htmlFor="content">
+                    Content
+                </label>
+
+                <textarea
+                    id="content"
+                    className={styles.textarea}
+                    placeholder="Enter note content"
+                    value={content}
+                    onChange={(e) => {
+                        setContent(e.target.value)
+                        setContentError("")
+                    }}
+                />
+
+                {contentError && (
+                    <p className={styles.error}>{contentError}</p>
+                )}
+            </div>
+
+            <div className={styles.field}>
+                <label className={styles.label} htmlFor="tags">
+                    Tags
+                </label>
+
+                <input
+                    id="tags"
+                    className={styles.input}
+                    type="text"
+                    placeholder="work, study, ideas"
+                    value={tags}
+                    onChange={(e) => {
+                        setTags(e.target.value)
+                        setTagsError("")
+                    }}
+                />
+
+                <p className={styles.hint}>
+                    Separate tags with commas. Maximum 5 tags.
+                </p>
+
+                {tagsError && (
+                    <p className={styles.error}>{tagsError}</p>
+                )}
+            </div>
+
+            <label className={styles.checkbox}>
+                <input
+                    type="checkbox"
+                    checked={hidden}
+                    onChange={(e) => setHidden(e.target.checked)}
+                />
+                Hidden note
+            </label>
+
+            <button className={styles.submitButton} type="submit">
+                Add note
+            </button>
         </form>
     )
 }

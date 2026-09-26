@@ -32,6 +32,18 @@
         "tag5",
         "tag6"
       ]
+    },
+    {
+      "id": "jYfXBDcz3cE",
+      "title": "new Note",
+      "content": "",
+      "createdAt": "2026-09-26T07:51:36.303Z",
+      "hidden": false,
+      "tags": [
+        "lol",
+        "kek",
+        "now"
+      ]
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
