@@ -37,11 +37,13 @@ function App() {
         fetch(`http://localhost:3000/notes/${id}`, {
             method: "DELETE",
         })
-            .then(() => {
-                setNotes((currentNotes) =>
-                    currentNotes.filter((note) => note.id !== id)
-                )
+            .then(() => fetch("http://localhost:3000/notes"))
+            .then((res) => res.json())
+            .then((data: NoteDTO[]) => {
+                setNotes(data.map(mapNoteFromDTO))
             })
+
+
     }
 
     return (
