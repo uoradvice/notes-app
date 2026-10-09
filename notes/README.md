@@ -20,3 +20,4 @@ Clone the project and install the dependencies:
 npm install
 npm run dev
 npm run db
+```
