@@ -78,3 +78,6 @@
 .submitButton:hover {
   background-color: #1d4ed8;
 }
+.submitButton:disabled {
+  background-color: #a3a3a3;
+}
