@@ -1,90 +1,56 @@
-import { useState } from "react"
-import type { FormEvent } from "react"
+// import { useState } from "react"
+// import type { FormEvent } from "react"
 import type { Note } from "./types"
 import styles from "./styles/CreateNoteForm.module.css"
+import {
+  useForm,
+  type SubmitHandler,
+} from "react-hook-form"
 
 interface Props {
-  onSubmit: (note: Note) => void
+  onSubmit: (note: Omit<Note, "id">) => void
+}
+
+type CreateNoteFormValues = {
+  title: string
+  content: string
+  hidden: boolean
+  tags: string
 }
 
 export default function CreateNoteForm({
   onSubmit,
 }: Props) {
-  const [title, setTitle] = useState("")
-  const [titleError, setTitleError] = useState("")
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isValid },
+  } = useForm<CreateNoteFormValues>({
+    mode: "onChange",
+  })
 
-  const [content, setContent] = useState("")
-  const [contentError, setContentError] = useState("")
-
-  const [hidden, setHidden] = useState(false)
-
-  const [tags, setTags] = useState("")
-  const [tagsError, setTagsError] = useState("")
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-
-    const currentTitle = title.trim()
-    const currentContent = content.trim()
-
-    setTitleError("")
-    setContentError("")
-    setTagsError("")
-
-    let hasError = false
-
-    if (currentTitle.length === 0) {
-      setTitleError("Title is required")
-      hasError = true
-    }
-
-    if (currentContent.length === 0) {
-      setContentError("Content is required")
-      hasError = true
-    }
-
-    const currentTags = tags
-      .split(",")
-      .map((tag) => tag.trim())
-      .filter((tag) => !!tag)
-
-    if (currentTags.length > 5) {
-      setTagsError("You can only add 5 tags")
-      hasError = true
-    } else if (currentTags.length < 1) {
-      setTagsError("You must add at least 1 tag")
-      hasError = true
-    }
-
-    if (hasError) {
-      return
-    }
-
-    const note: Note = {
-      id: Date.now().toString(),
-      title: currentTitle,
-      content: currentContent,
+  const handleFormSubmit: SubmitHandler<
+    CreateNoteFormValues
+  > = (data) => {
+    onSubmit({
+      title: data.title.trim(),
+      content: data.content.trim(),
       createdAt: new Date(),
-      hidden,
-      tags: currentTags,
-    }
-
-    onSubmit(note)
-
-    setTitle("")
-    setTitleError("")
-
-    setContent("")
-    setContentError("")
-
-    setHidden(false)
-
-    setTags("")
-    setTagsError("")
+      hidden: data.hidden,
+      tags: data.tags
+        .split(",")
+        .map((tag) => tag.trim())
+        .filter((tag) => !!tag),
+    })
+    reset()
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form
+      className={styles.form}
+      onSubmit={handleSubmit(handleFormSubmit)}
+    >
       <div className={styles.field}>
         <label className={styles.label} htmlFor="title">
           Title
@@ -95,15 +61,19 @@ export default function CreateNoteForm({
           className={styles.input}
           type="text"
           placeholder="Enter note title"
-          value={title}
-          onChange={(e) => {
-            setTitle(e.target.value)
-            setTitleError("")
-          }}
+          {...register("title", {
+            validate: (value) => {
+              return value.trim().length > 0
+                ? true
+                : "Title is required"
+            },
+          })}
         />
 
-        {titleError && (
-          <p className={styles.error}>{titleError}</p>
+        {errors.title && (
+          <p className={styles.error}>
+            {errors.title.message}
+          </p>
         )}
       </div>
 
@@ -116,15 +86,19 @@ export default function CreateNoteForm({
           id="content"
           className={styles.textarea}
           placeholder="Enter note content"
-          value={content}
-          onChange={(e) => {
-            setContent(e.target.value)
-            setContentError("")
-          }}
+          {...register("content", {
+            validate: (value) => {
+              return value.trim().length > 0
+                ? true
+                : "Content is required"
+            },
+          })}
         />
 
-        {contentError && (
-          <p className={styles.error}>{contentError}</p>
+        {errors.content && (
+          <p className={styles.error}>
+            {errors.content.message}
+          </p>
         )}
       </div>
 
@@ -138,32 +112,40 @@ export default function CreateNoteForm({
           className={styles.input}
           type="text"
           placeholder="work, study, ideas"
-          value={tags}
-          onChange={(e) => {
-            setTags(e.target.value)
-            setTagsError("")
-          }}
+          {...register("tags", {
+            validate: (value) => {
+              const tags = value
+                .split(",")
+                .map((tag) => tag.trim())
+                .filter((tag) => !!tag)
+              return tags.length > 5
+                ? "You can only add up to 5 tags"
+                : true
+            },
+          })}
         />
 
         <p className={styles.hint}>
           Separate tags with commas. Maximum 5 tags.
         </p>
 
-        {tagsError && (
-          <p className={styles.error}>{tagsError}</p>
+        {errors.tags && (
+          <p className={styles.error}>
+            {errors.tags.message}
+          </p>
         )}
       </div>
 
       <label className={styles.checkbox}>
-        <input
-          type="checkbox"
-          checked={hidden}
-          onChange={(e) => setHidden(e.target.checked)}
-        />
+        <input type="checkbox" {...register("hidden")} />
         Hidden note
       </label>
 
-      <button className={styles.submitButton} type="submit">
+      <button
+        className={styles.submitButton}
+        type="submit"
+        disabled={!isValid}
+      >
         Add note
       </button>
     </form>

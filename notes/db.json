@@ -1,20 +1,50 @@
 {
   "notes": [
     {
-      "id": "9TQ2OT-S6SE",
       "title": "new note",
-      "content": "we use notes",
-      "createdAt": "2026-10-09T15:45:54.433Z",
-      "hidden": false,
-      "tags": ["notes", "test"]
+      "content": "content note",
+      "createdAt": "2026-10-09T18:42:24.286Z",
+      "hidden": true,
+      "tags": [
+        "test"
+      ],
+      "id": "Y2hWUTLUiG4"
     },
     {
-      "id": "YCLMqnPa02k",
-      "title": "hidden note",
-      "content": "we use hidden note",
-      "createdAt": "2026-10-09T15:46:15.882Z",
+      "title": "new note",
+      "content": "content note",
+      "createdAt": "2026-10-09T18:42:37.220Z",
       "hidden": true,
-      "tags": ["test", "note", "hidden"]
+      "tags": [
+        "test"
+      ],
+      "id": "N0DbUDNLleA"
+    },
+    {
+      "title": "123",
+      "content": "21",
+      "createdAt": "2026-10-09T18:43:50.878Z",
+      "hidden": false,
+      "tags": [
+        "3"
+      ],
+      "id": "usV3-xp51-g"
+    },
+    {
+      "title": "abc",
+      "content": "1234",
+      "createdAt": "2026-10-09T20:54:23.723Z",
+      "hidden": false,
+      "tags": [],
+      "id": "CWMxdDlHaNM"
+    },
+    {
+      "title": "lol note",
+      "content": "lol",
+      "createdAt": "2026-10-09T20:55:46.931Z",
+      "hidden": false,
+      "tags": [],
+      "id": "WJvU9dSavvs"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
