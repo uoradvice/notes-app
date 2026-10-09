@@ -1,16 +1,20 @@
 {
   "notes": [
     {
-      "id": "-lG0akJ7f4Q",
-      "title": "1234",
-      "content": "23",
-      "createdAt": "2026-09-26T09:38:45.467Z",
+      "id": "9TQ2OT-S6SE",
+      "title": "new note",
+      "content": "we use notes",
+      "createdAt": "2026-10-09T15:45:54.433Z",
       "hidden": false,
-      "tags": [
-        "1",
-        "2",
-        "3"
-      ]
+      "tags": ["notes", "test"]
+    },
+    {
+      "id": "YCLMqnPa02k",
+      "title": "hidden note",
+      "content": "we use hidden note",
+      "createdAt": "2026-10-09T15:46:15.882Z",
+      "hidden": true,
+      "tags": ["test", "note", "hidden"]
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
