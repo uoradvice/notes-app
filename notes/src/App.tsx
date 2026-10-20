@@ -8,19 +8,24 @@ import NoteFilterForm from "./NoteFilterForm.tsx"
 
 function App() {
   const [notes, setNotes] = useState<Note[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+
+  const [selectedTags, setSelectedTags] = useState<
+    string[]
+  >([])
+
   const [filters, setFilters] = useState<NoteFilters>({
     showHidden: () => {},
-    sort: (params) => params.set("_sort", "-createdAt")
+    sort: (params) => params.set("_sort", "-createdAt"),
   })
 
   const handleFilterChange = (
     filter: string,
     fn: (params: URLSearchParams) => void
   ) => {
+    setIsLoading(true)
     setFilters((prev) => ({ ...prev, [filter]: fn }))
   }
-
-  console.log(filters)
 
   useEffect(() => {
     const params = new URLSearchParams()
@@ -33,6 +38,12 @@ function App() {
       .then((res) => res.json())
       .then((data: NoteDTO[]) => {
         setNotes(data.map(mapNoteFromDTO))
+      })
+      .catch((error) => {
+        console.error("Failed to load notes:", error)
+      })
+      .finally(() => {
+        setIsLoading(false)
       })
   }, [filters])
 
@@ -64,6 +75,15 @@ function App() {
       })
   }
 
+  const visibleNotes =
+    selectedTags.length === 0
+      ? notes
+      : notes.filter((note) =>
+          selectedTags.every((tag) =>
+            note.tags.includes(tag)
+          )
+        )
+
   return (
     <main className={styles.page}>
       <div className={styles.content}>
@@ -74,20 +94,29 @@ function App() {
           </div>
 
           <span className={styles.counter}>
-            {notes.length}
+            {visibleNotes.length}
           </span>
         </header>
 
         <CreateNoteForm onSubmit={handleSubmit} />
         <NoteFilterForm
           onFilterChange={handleFilterChange}
+          onTagsChange={setSelectedTags}
+          notes={notes}
         />
 
         <section className={styles.notes}>
-          {notes.length === 0 ? (
-            <p className={styles.empty}>No notes yet</p>
+          {isLoading ? (
+            <p className={styles.empty}>Loading notes...</p>
+          ) : visibleNotes.length === 0 ? (
+            <div className={styles.emptyState}>
+              <h2>No notes found</h2>
+              <p>
+                There are no notes matching your filters.
+              </p>
+            </div>
           ) : (
-            notes.map((note) => (
+            visibleNotes.map((note) => (
               <NoteCard
                 key={note.id}
                 note={note}

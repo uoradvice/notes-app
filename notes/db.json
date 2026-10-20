@@ -2,49 +2,27 @@
   "notes": [
     {
       "title": "new note",
-      "content": "content note",
-      "createdAt": "2026-10-09T18:42:24.286Z",
-      "hidden": true,
-      "tags": [
-        "test"
-      ],
-      "id": "Y2hWUTLUiG4"
-    },
-    {
-      "title": "new note",
-      "content": "content note",
-      "createdAt": "2026-10-09T18:42:37.220Z",
-      "hidden": true,
-      "tags": [
-        "test"
-      ],
-      "id": "N0DbUDNLleA"
-    },
-    {
-      "title": "123",
-      "content": "21",
-      "createdAt": "2026-10-09T18:43:50.878Z",
+      "content": "first note",
+      "createdAt": "2026-10-14T18:18:55.753Z",
       "hidden": false,
-      "tags": [
-        "3"
-      ],
-      "id": "usV3-xp51-g"
+      "tags": ["test", "new"],
+      "id": "6bn06hj-7IU"
     },
     {
-      "title": "abc",
-      "content": "1234",
-      "createdAt": "2026-10-09T20:54:23.723Z",
-      "hidden": false,
-      "tags": [],
-      "id": "CWMxdDlHaNM"
+      "title": "note",
+      "content": "note",
+      "createdAt": "2026-10-14T18:34:15.978Z",
+      "hidden": true,
+      "tags": ["1", "2", "3", "4", "5"],
+      "id": "fULUQ86eiAw"
     },
     {
       "title": "lol note",
-      "content": "lol",
-      "createdAt": "2026-10-09T20:55:46.931Z",
+      "content": "note",
+      "createdAt": "2026-10-14T19:32:30.595Z",
       "hidden": false,
-      "tags": [],
-      "id": "WJvU9dSavvs"
+      "tags": ["1", "2", "lol", "test"],
+      "id": "WM5V_mOhmEU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

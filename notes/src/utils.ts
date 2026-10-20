@@ -1,4 +1,4 @@
-import type { NoteDTO } from "./types.ts"
+import type { Note, NoteDTO } from "./types.ts"
 
 export function mapNoteFromDTO(note: NoteDTO): Note {
   return {
