@@ -16,7 +16,6 @@ export interface NoteDTO {
   tags: string[]
 }
 
-export type NoteFilters = Record<
-  string,
-  (params: URLSearchParams) => void
->
+export type FilterFn = (params: URLSearchParams) => void
+
+export type NoteFilters = Record<string, FilterFn>

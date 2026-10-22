@@ -10,3 +10,12 @@ export function mapNoteFromDTO(note: NoteDTO): Note {
     tags: note.tags,
   }
 }
+
+export function mapNoteToDTO(
+  note: Omit<Note, "id">
+): Omit<NoteDTO, "id"> {
+  return {
+    ...note,
+    createdAt: note.createdAt.toISOString(),
+  }
+}
