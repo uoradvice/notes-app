@@ -1,27 +1,34 @@
-import type { Note, NoteDTO, NoteFilters } from "./types"
+import type {
+  Note,
+  NoteDTO,
+  NoteFilters,
+  FilterFn,
+} from "./types"
 import { useEffect, useState } from "react"
 import NoteCard from "./NoteCard.tsx"
 import CreateNoteForm from "./CreateNoteForm.tsx"
-import { mapNoteFromDTO } from "./utils.ts"
+import { mapNoteFromDTO, mapNoteToDTO } from "./utils.ts"
 import styles from "./styles/App.module.css"
 import NoteFilterForm from "./NoteFilterForm.tsx"
 
 function App() {
   const [notes, setNotes] = useState<Note[]>([])
+  const [allTags, setAllTags] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(true)
-
-  const [selectedTags, setSelectedTags] = useState<
-    string[]
-  >([])
+  const [refreshKey, setRefreshKey] = useState(0)
 
   const [filters, setFilters] = useState<NoteFilters>({
     showHidden: () => {},
-    sort: (params) => params.set("_sort", "-createdAt"),
+    sort: (params) => {
+      params.set("_sort", "createdAt")
+      params.set("_order", "desc")
+    },
+    tags: () => {},
   })
 
   const handleFilterChange = (
     filter: string,
-    fn: (params: URLSearchParams) => void
+    fn: FilterFn
   ) => {
     setIsLoading(true)
     setFilters((prev) => ({ ...prev, [filter]: fn }))
@@ -45,44 +52,33 @@ function App() {
       .finally(() => {
         setIsLoading(false)
       })
-  }, [filters])
+  }, [filters, refreshKey])
+
+  useEffect(() => {
+    fetch("http://localhost:3000/notes")
+      .then((res) => res.json())
+      .then((data: NoteDTO[]) => {
+        const tags = data.flatMap((note) => note.tags)
+        setAllTags(Array.from(new Set(tags)).sort())
+      })
+      .catch((error) => {
+        console.error("Failed to load tags:", error)
+      })
+  }, [refreshKey])
 
   const handleSubmit = (note: Omit<Note, "id">) => {
     fetch("http://localhost:3000/notes", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(note),
-    })
-      .then((res) => res.json())
-      .then((note: NoteDTO) => {
-        setNotes((currentNotes) => [
-          mapNoteFromDTO(note),
-          ...currentNotes,
-        ])
-      })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(mapNoteToDTO(note)),
+    }).then(() => setRefreshKey((key) => key + 1))
   }
 
   const handleDelete = (id: string) => {
     fetch(`http://localhost:3000/notes/${id}`, {
       method: "DELETE",
-    })
-      .then(() => fetch("http://localhost:3000/notes"))
-      .then((res) => res.json())
-      .then((data: NoteDTO[]) => {
-        setNotes(data.map(mapNoteFromDTO))
-      })
+    }).then(() => setRefreshKey((key) => key + 1))
   }
-
-  const visibleNotes =
-    selectedTags.length === 0
-      ? notes
-      : notes.filter((note) =>
-          selectedTags.every((tag) =>
-            note.tags.includes(tag)
-          )
-        )
 
   return (
     <main className={styles.page}>
@@ -94,21 +90,20 @@ function App() {
           </div>
 
           <span className={styles.counter}>
-            {visibleNotes.length}
+            {notes.length}
           </span>
         </header>
 
         <CreateNoteForm onSubmit={handleSubmit} />
         <NoteFilterForm
           onFilterChange={handleFilterChange}
-          onTagsChange={setSelectedTags}
-          notes={notes}
+          allTags={allTags}
         />
 
         <section className={styles.notes}>
           {isLoading ? (
             <p className={styles.empty}>Loading notes...</p>
-          ) : visibleNotes.length === 0 ? (
+          ) : notes.length === 0 ? (
             <div className={styles.emptyState}>
               <h2>No notes found</h2>
               <p>
@@ -116,7 +111,7 @@ function App() {
               </p>
             </div>
           ) : (
-            visibleNotes.map((note) => (
+            notes.map((note) => (
               <NoteCard
                 key={note.id}
                 note={note}
