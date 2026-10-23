@@ -1,7 +1,15 @@
 {
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@mail.com",
+      "password": "admin"
+    }
+  ],
   "notes": [
     {
       "title": "first",
+      "authorId": "xx1",
       "content": "note",
       "createdAt": "2026-10-20T19:44:50.276Z",
       "hidden": false,
@@ -13,6 +21,7 @@
     },
     {
       "title": "second",
+      "authorId": "xx1",
       "content": "note",
       "createdAt": "2026-10-20T19:45:03.122Z",
       "hidden": false,
@@ -23,22 +32,23 @@
       "id": 2
     },
     {
-      "title": "third",
-      "content": "note",
-      "createdAt": "2026-10-20T19:46:39.010Z",
+      "title": "new note",
+      "authorId": "xx2",
+      "content": "test",
+      "createdAt": "2026-10-23T09:17:41.673Z",
       "hidden": false,
       "tags": [
-        "3",
-        "test",
-        "newtag"
+        "1",
+        "test"
       ],
       "id": 3
     },
     {
-      "title": "hide",
-      "content": "note",
-      "createdAt": "2026-10-21T10:10:22.810Z",
-      "hidden": true,
+      "authorId": "xx1",
+      "title": "test note",
+      "content": "note id",
+      "createdAt": "2026-10-23T09:36:22.221Z",
+      "hidden": false,
       "tags": [
         "test"
       ],

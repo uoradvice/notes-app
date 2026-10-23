@@ -1,5 +1,5 @@
-import type { Note } from "./types"
-import styles from "./styles/NoteCard.module.css"
+import type { Note } from "../types.ts"
+import styles from "../styles/NoteCard.module.css"
 
 interface Props {
   note: Note
