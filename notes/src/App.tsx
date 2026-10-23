@@ -4,6 +4,7 @@ import LoginPage from "./pages/LoginPage.tsx"
 import NotesPage from "./pages/NotesPage.tsx"
 import AuthProvider from "./hooks/useAuthContext.tsx"
 import Layout from "./pages/Layout.tsx"
+import CreateNotePage from "./pages/CreateNotePage.tsx"
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,10 @@ const router = createBrowserRouter([
       {
         path: "/notes",
         element: <NotesPage />,
+      },
+      {
+        path:"/notes/new",
+        element: <CreateNotePage />
       }
     ]
   },
@@ -38,4 +43,3 @@ export default function App() {
   )
 }
 
-// ЗАКОНЧИЛ НА ВИДЕО 5, 26:51

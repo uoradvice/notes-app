@@ -1,6 +1,5 @@
 import { useState } from "react"
 import type { FilterFn } from "../types.ts"
-import styles from "../styles/NoteFilterForm.module.css"
 
 interface Props {
   onFilterChange: (filter: string, fn: FilterFn) => void
@@ -87,17 +86,16 @@ export default function NoteFilterForm({
   }
 
   return (
-    <div className={styles.form}>
-      <h2 className={styles.title}>Filters</h2>
+    <div className="my-4 flex gap-2 items-center">
 
-      <div className={styles.field}>
-        <label className={styles.label} htmlFor="search">
+      <div className="">
+        <label className="" htmlFor="search">
           Search by title
         </label>
 
         <input
           id="search"
-          className={styles.input}
+          className="bg-gray-100 p-2 rounded-md"
           type="text"
           placeholder="Enter title..."
           value={search}
@@ -105,14 +103,14 @@ export default function NoteFilterForm({
         />
       </div>
 
-      <div className={styles.field}>
-        <label className={styles.label} htmlFor="tags">
+      <div className="">
+        <label className="" htmlFor="tags">
           Filter by tags
         </label>
 
         <select
           id="tags"
-          className={styles.select}
+          className=""
           multiple
           value={selectedTags}
           onChange={handleTagsChange}
@@ -124,20 +122,20 @@ export default function NoteFilterForm({
           ))}
         </select>
 
-        <p className={styles.hint}>
+        <p className="">
           Hold Ctrl (Windows/Linux) or Command (Mac) to
           select multiple tags.
         </p>
       </div>
 
-      <div className={styles.field}>
-        <label className={styles.label} htmlFor="sortOrder">
+      <div className="">
+        <label className="" htmlFor="sortOrder">
           Sort by date
         </label>
 
         <select
           id="sortOrder"
-          className={styles.select}
+          className=""
           value={sortOrder}
           onChange={handleSortChange}
         >
@@ -146,7 +144,7 @@ export default function NoteFilterForm({
         </select>
       </div>
 
-      <label className={styles.checkbox}>
+      <label className="bg-gray-100 p-2 rounded-md">
         <input
           type="checkbox"
           checked={showHidden}
@@ -156,7 +154,7 @@ export default function NoteFilterForm({
       </label>
 
       <button
-        className={styles.resetButton}
+        className=""
         type="button"
         onClick={handleReset}
       >

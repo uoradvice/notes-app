@@ -1,14 +1,11 @@
 import type { Note } from "../types.ts"
-import styles from "../styles/CreateNoteForm.module.css"
 import {
   useForm,
   type SubmitHandler,
 } from "react-hook-form"
 import { useAuthContext } from "../hooks/useAuthContext.tsx"
-
-interface Props {
-  onSubmit: (note: Omit<Note, "id">) => void
-}
+import { mapNoteToDTO } from "../utils.ts"
+import { useNavigate } from "react-router"
 
 type CreateNoteFormValues = {
   title: string
@@ -17,10 +14,9 @@ type CreateNoteFormValues = {
   tags: string
 }
 
-export default function CreateNoteForm({
-  onSubmit,
-}: Props) {
+export default function CreateNotePage() {
   const { user } = useAuthContext()
+  const navigate = useNavigate()
   const {
     register,
     handleSubmit,
@@ -33,7 +29,7 @@ export default function CreateNoteForm({
   const handleFormSubmit: SubmitHandler<
     CreateNoteFormValues
   > = (data) => {
-    onSubmit({
+    const note = {
       authorId: user!.id,
       title: data.title.trim(),
       content: data.content.trim(),
@@ -43,23 +39,32 @@ export default function CreateNoteForm({
         .split(",")
         .map((tag) => tag.trim())
         .filter((tag) => !!tag),
+    } satisfies Omit<Note, "id">
+
+    fetch("http://localhost:3000/notes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(mapNoteToDTO(note)),
+    }).then(() => {
+      // setRefreshKey((key) => key + 1)
+      reset()
+      navigate("/notes")
     })
-    reset()
   }
 
   return (
     <form
-      className={styles.form}
+      className="flex flex-col items-center"
       onSubmit={handleSubmit(handleFormSubmit)}
     >
-      <div className={styles.field}>
-        <label className={styles.label} htmlFor="title">
+      <div className="">
+        <label className="" htmlFor="title">
           Title
         </label>
 
         <input
           id="title"
-          className={styles.input}
+          className="bg-gray-100 p-2 rounded-md"
           type="text"
           placeholder="Enter note title"
           {...register("title", {
@@ -72,20 +77,20 @@ export default function CreateNoteForm({
         />
 
         {errors.title && (
-          <p className={styles.error}>
+          <p className="text-red-500">
             {errors.title.message}
           </p>
         )}
       </div>
 
-      <div className={styles.field}>
-        <label className={styles.label} htmlFor="content">
+      <div className="">
+        <label className="" htmlFor="content">
           Content
         </label>
 
         <textarea
           id="content"
-          className={styles.textarea}
+          className="bg-gray-100 p-2 rounded-md"
           placeholder="Enter note content"
           {...register("content", {
             validate: (value) => {
@@ -97,20 +102,20 @@ export default function CreateNoteForm({
         />
 
         {errors.content && (
-          <p className={styles.error}>
+          <p className="text-red-500">
             {errors.content.message}
           </p>
         )}
       </div>
 
-      <div className={styles.field}>
-        <label className={styles.label} htmlFor="tags">
+      <div className="">
+        <label className="" htmlFor="tags">
           Tags
         </label>
 
         <input
           id="tags"
-          className={styles.input}
+          className="bg-gray-100 p-2 rounded-md "
           type="text"
           placeholder="work, study, ideas"
           {...register("tags", {
@@ -126,24 +131,24 @@ export default function CreateNoteForm({
           })}
         />
 
-        <p className={styles.hint}>
+        <p className="">
           Separate tags with commas. Maximum 5 tags.
         </p>
 
         {errors.tags && (
-          <p className={styles.error}>
+          <p className="text-red-500">
             {errors.tags.message}
           </p>
         )}
       </div>
 
-      <label className={styles.checkbox}>
+      <label className="flex items-center gap-2">
         <input type="checkbox" {...register("hidden")} />
         Hidden note
       </label>
 
       <button
-        className={styles.submitButton}
+        className="bg-gray-100 p-2 rounded-md active:bg-gray-300 hover:bg-gray-200"
         type="submit"
         disabled={!isValid}
       >

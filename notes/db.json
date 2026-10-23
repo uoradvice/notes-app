@@ -1,7 +1,7 @@
 {
   "users": [
     {
-      "id": "1",
+      "id": "xx1",
       "email": "admin@mail.com",
       "password": "admin"
     }
@@ -53,6 +53,29 @@
         "test"
       ],
       "id": 4
+    },
+    {
+      "authorId": "xx1",
+      "title": "hidden note",
+      "content": "test",
+      "createdAt": "2026-10-23T15:09:24.597Z",
+      "hidden": true,
+      "tags": [
+        "test",
+        "hidden"
+      ],
+      "id": 5
+    },
+    {
+      "authorId": "xx1",
+      "title": "1234",
+      "content": "1234",
+      "createdAt": "2026-10-23T16:49:43.674Z",
+      "hidden": false,
+      "tags": [
+        "123"
+      ],
+      "id": 6
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
