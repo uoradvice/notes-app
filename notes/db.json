@@ -4,6 +4,11 @@
       "id": "xx1",
       "email": "admin@mail.com",
       "password": "admin"
+    },
+    {
+      "id": "7879cedd-0235-4d6a-8403-c288c11029f1",
+      "email": "newuser@ermail.com",
+      "password": "1234"
     }
   ],
   "notes": [
@@ -45,17 +50,6 @@
     },
     {
       "authorId": "xx1",
-      "title": "test note",
-      "content": "note id",
-      "createdAt": "2026-10-23T09:36:22.221Z",
-      "hidden": false,
-      "tags": [
-        "test"
-      ],
-      "id": 4
-    },
-    {
-      "authorId": "xx1",
       "title": "hidden note",
       "content": "test",
       "createdAt": "2026-10-23T15:09:24.597Z",
@@ -65,17 +59,6 @@
         "hidden"
       ],
       "id": 5
-    },
-    {
-      "authorId": "xx1",
-      "title": "1234",
-      "content": "1234",
-      "createdAt": "2026-10-23T16:49:43.674Z",
-      "hidden": false,
-      "tags": [
-        "123"
-      ],
-      "id": 6
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

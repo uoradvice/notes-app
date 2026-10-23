@@ -86,10 +86,9 @@ export default function NoteFilterForm({
   }
 
   return (
-    <div className="my-4 flex gap-2 items-center">
-
-      <div className="">
-        <label className="" htmlFor="search">
+    <div className="my-4 flex flex-wrap gap-4 items-start">
+      <div className="flex flex-col gap-1">
+        <label className="text-sm" htmlFor="search">
           Search by title
         </label>
 
@@ -103,14 +102,14 @@ export default function NoteFilterForm({
         />
       </div>
 
-      <div className="">
-        <label className="" htmlFor="tags">
+      <div className="flex flex-col gap-1">
+        <label className="text-sm" htmlFor="tags">
           Filter by tags
         </label>
 
         <select
           id="tags"
-          className=""
+          className="bg-gray-100 p-2 rounded-md"
           multiple
           value={selectedTags}
           onChange={handleTagsChange}
@@ -122,20 +121,20 @@ export default function NoteFilterForm({
           ))}
         </select>
 
-        <p className="">
+        <p className="text-xs text-gray-600 max-w-48">
           Hold Ctrl (Windows/Linux) or Command (Mac) to
           select multiple tags.
         </p>
       </div>
-
-      <div className="">
-        <label className="" htmlFor="sortOrder">
+n
+      <div className="flex flex-col gap-1">
+        <label className="text-sm" htmlFor="sortOrder">
           Sort by date
         </label>
 
         <select
           id="sortOrder"
-          className=""
+          className="bg-gray-100 p-2 rounded-md"
           value={sortOrder}
           onChange={handleSortChange}
         >
@@ -144,7 +143,7 @@ export default function NoteFilterForm({
         </select>
       </div>
 
-      <label className="bg-gray-100 p-2 rounded-md">
+      <label className="bg-gray-100 p-2 rounded-md flex items-center gap-2 self-end">
         <input
           type="checkbox"
           checked={showHidden}
@@ -154,7 +153,7 @@ export default function NoteFilterForm({
       </label>
 
       <button
-        className=""
+        className="bg-gray-100 p-2 rounded-md active:bg-gray-300 hover:bg-gray-200 self-end"
         type="button"
         onClick={handleReset}
       >
