@@ -20,3 +20,10 @@ export function mapNoteToDTO(
     createdAt: note.createdAt.toISOString(),
   }
 }
+
+export function parseTags(value: string): string[] {
+  return value
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter((tag) => !!tag)
+}
