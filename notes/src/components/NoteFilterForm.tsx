@@ -1,6 +1,6 @@
 import { useState } from "react"
-import type { FilterFn } from "./types.ts"
-import styles from "./styles/NoteFilterForm.module.css"
+import type { FilterFn } from "../types.ts"
+import styles from "../styles/NoteFilterForm.module.css"
 
 interface Props {
   onFilterChange: (filter: string, fn: FilterFn) => void

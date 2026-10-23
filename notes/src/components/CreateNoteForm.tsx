@@ -1,11 +1,10 @@
-// import { useState } from "react"
-// import type { FormEvent } from "react"
-import type { Note } from "./types"
-import styles from "./styles/CreateNoteForm.module.css"
+import type { Note } from "../types.ts"
+import styles from "../styles/CreateNoteForm.module.css"
 import {
   useForm,
   type SubmitHandler,
 } from "react-hook-form"
+import { useAuthContext } from "../hooks/useAuthContext.tsx"
 
 interface Props {
   onSubmit: (note: Omit<Note, "id">) => void
@@ -21,6 +20,7 @@ type CreateNoteFormValues = {
 export default function CreateNoteForm({
   onSubmit,
 }: Props) {
+  const { user } = useAuthContext()
   const {
     register,
     handleSubmit,
@@ -34,6 +34,7 @@ export default function CreateNoteForm({
     CreateNoteFormValues
   > = (data) => {
     onSubmit({
+      authorId: user!.id,
       title: data.title.trim(),
       content: data.content.trim(),
       createdAt: new Date(),
