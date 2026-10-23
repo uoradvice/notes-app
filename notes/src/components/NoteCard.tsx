@@ -1,5 +1,4 @@
 import type { Note } from "../types.ts"
-import styles from "../styles/NoteCard.module.css"
 
 interface Props {
   note: Note
@@ -11,12 +10,14 @@ export default function NoteCard({
   onDelete,
 }: Props) {
   return (
-    <article className={styles.container}>
-      <div className={styles.top}>
-        <h2 className={styles.title}>{note.title}</h2>
+    <article
+      className={`p-2 border rounded-md ${note.hidden ? "opacity-50" : ""} `}
+    >
+      <div className="">
+        <h2 className="text-lg font-bold">{note.title}</h2>
 
         <button
-          className={styles.deleteButton}
+          className=""
           type="button"
           onClick={() => onDelete(note.id)}
         >
@@ -24,27 +25,22 @@ export default function NoteCard({
         </button>
       </div>
 
-      <div className={styles.row}>
-        <p className={styles.noMargin}>
-          {note.createdAt.toLocaleDateString()}
-        </p>
-
-        <p className={styles.noMargin}>
-          {note.hidden ? "Hidden" : "Visible"}
-        </p>
+      <div className="flex gap-2 items-center ">
+        <p>{note.createdAt.toLocaleDateString()}</p>
+        {note.tags.length > 0 && (
+          <div className="flex gap-2 ">
+            {note.tags.map((tag) => (
+              <span
+                className="border rounded-md px-2 py-1 text-gray-600 "
+                key={tag}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
-
-      <p className={styles.content}>{note.content}</p>
-
-      {note.tags.length > 0 && (
-        <div className={styles.tags}>
-          {note.tags.map((tag) => (
-            <span className={styles.tag} key={tag}>
-              #{tag}
-            </span>
-          ))}
-        </div>
-      )}
+      <p>{note.content}</p>
     </article>
   )
 }

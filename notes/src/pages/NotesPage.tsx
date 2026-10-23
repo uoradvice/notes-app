@@ -6,12 +6,10 @@ import type {
 } from "../types"
 import { useEffect, useState } from "react"
 import NoteCard from "../components/NoteCard.tsx"
-import CreateNoteForm from "../components/CreateNoteForm.tsx"
 import { mapNoteFromDTO, mapNoteToDTO } from "../utils.ts"
-import styles from "../styles/App.module.css"
 import NoteFilterForm from "../components/NoteFilterForm.tsx"
 import { useAuthContext } from "../hooks/useAuthContext.tsx"
-// import { Navigate } from "react-router"
+import { Link } from "react-router"
 
 export default function NotesPage() {
   const { user } = useAuthContext()
@@ -72,13 +70,6 @@ export default function NotesPage() {
       })
   }, [refreshKey])
 
-  const handleSubmit = (note: Omit<Note, "id">) => {
-    fetch("http://localhost:3000/notes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(mapNoteToDTO(note)),
-    }).then(() => setRefreshKey((key) => key + 1))
-  }
 
   const handleDelete = (id: string) => {
     fetch(`http://localhost:3000/notes/${id}`, {
@@ -87,30 +78,30 @@ export default function NotesPage() {
   }
 
   return (
-    <main className={styles.page}>
-      <div className={styles.content}>
-        <header className={styles.header}>
+    <main className="">
+      <div className="">
+        <header className="">
           <div>
-            <p className={styles.subtitle}>Notes app</p>
-            <h1 className={styles.title}>My notes</h1>
+            <h1 className="font-bold">My notes</h1>
           </div>
 
-          <span className={styles.counter}>
-            {notes.length}
-          </span>
+          <span className="">{notes.length}</span>
         </header>
+        
+        <Link
+          className="bg-gray-100 p-2 rounded-md active:bg-gray-300 hover:bg-gray-200"
+          to="/notes/new">Create Note</Link>
 
-        <CreateNoteForm onSubmit={handleSubmit} />
         <NoteFilterForm
           onFilterChange={handleFilterChange}
           allTags={allTags}
         />
 
-        <section className={styles.notes}>
+        <section className="">
           {isLoading ? (
-            <p className={styles.empty}>Loading notes...</p>
+            <p className="">Loading notes...</p>
           ) : notes.length === 0 ? (
-            <div className={styles.emptyState}>
+            <div className="">
               <h2>No notes found</h2>
               <p>
                 There are no notes matching your filters.
@@ -118,11 +109,13 @@ export default function NotesPage() {
             </div>
           ) : (
             notes.map((note) => (
-              <NoteCard
-                key={note.id}
-                note={note}
-                onDelete={handleDelete}
-              />
+              <div className="flex flex-col gap-4">
+                <NoteCard
+                  key={note.id}
+                  note={note}
+                  onDelete={handleDelete}
+                />
+              </div>
             ))
           )}
         </section>
