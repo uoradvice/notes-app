@@ -126,7 +126,7 @@ export default function NoteFilterForm({
           select multiple tags.
         </p>
       </div>
-n
+
       <div className="flex flex-col gap-1">
         <label className="text-sm" htmlFor="sortOrder">
           Sort by date

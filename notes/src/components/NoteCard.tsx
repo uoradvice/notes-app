@@ -15,12 +15,7 @@ export default function NoteCard({
       className={`p-4 border rounded-md flex flex-col gap-2 ${note.hidden ? "opacity-50" : ""} `}
     >
       <div className="flex items-center justify-between gap-4">
-        <Link
-          className="text-lg font-bold hover:underline break-words"
-          to={`/notes/${note.id}`}
-        >
-          {note.title}
-        </Link>
+        {note.title}
 
         <div className="flex gap-2 shrink-0">
           <Link
@@ -56,9 +51,6 @@ export default function NoteCard({
           </div>
         )}
       </div>
-      <p className="whitespace-pre-wrap break-words line-clamp-3">
-        {note.content}
-      </p>
     </article>
   )
 }

@@ -7,7 +7,12 @@
     },
     {
       "id": "7879cedd-0235-4d6a-8403-c288c11029f1",
-      "email": "newuser@ermail.com",
+      "email": "newuser@mail.com",
+      "password": "1234"
+    },
+    {
+      "id": "7620dcf2-5c12-4785-85a2-b0e78f530516",
+      "email": "1234@mail.com",
       "password": "1234"
     }
   ],
@@ -59,6 +64,62 @@
         "hidden"
       ],
       "id": 5
+    },
+    {
+      "authorId": "7620dcf2-5c12-4785-85a2-b0e78f530516",
+      "title": "12",
+      "content": "12",
+      "createdAt": "2026-10-28T13:22:35.654Z",
+      "hidden": false,
+      "tags": [
+        "12"
+      ],
+      "id": 6
+    },
+    {
+      "authorId": "7620dcf2-5c12-4785-85a2-b0e78f530516",
+      "title": "123",
+      "content": "123",
+      "createdAt": "2026-10-28T13:22:44.247Z",
+      "hidden": false,
+      "tags": [
+        "123"
+      ],
+      "id": 7
+    },
+    {
+      "authorId": "7620dcf2-5c12-4785-85a2-b0e78f530516",
+      "title": "1234",
+      "content": "1234",
+      "createdAt": "2026-10-28T13:22:49.538Z",
+      "hidden": false,
+      "tags": [
+        "1234"
+      ],
+      "id": 8
+    },
+    {
+      "authorId": "7620dcf2-5c12-4785-85a2-b0e78f530516",
+      "title": "hidden 123",
+      "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris vel mauris quis leo maximus semper. Proin ac elit eget elit commodo luctus vel a dolor. Quisque libero ligula, volutpat sit amet lacinia sed, tempor at sem. Donec egestas venenatis mauris ut condimentum. Duis eget sollicitudin erat. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras elit nunc, hendrerit non imperdiet vel, rutrum nec mauris. Nulla at dui egestas, ornare quam vitae, tristique mi. Donec non felis et erat vestibulum imperdiet. Donec justo tortor, iaculis et magna nec, molestie condimentum nunc. Duis vel facilisis odio. Mauris ante dolor, rhoncus vitae dui vel, consectetur feugiat turpis. Suspendisse malesuada diam id nisi faucibus malesuada. Proin nec maximus dolor. In id nibh tellus. Integer et ex id ex efficitur tincidunt.",
+      "createdAt": "2026-10-28T13:41:04.769Z",
+      "hidden": true,
+      "tags": [
+        "lorem",
+        "123"
+      ],
+      "id": 9
+    },
+    {
+      "authorId": "7620dcf2-5c12-4785-85a2-b0e78f530516",
+      "title": "code",
+      "content": "<div className=\"flex items-center justify-between gap-4\">\n        <h1 className=\"text-xl font-bold break-words\">\n          {note.title}\n        </h1>\n\n        <div className=\"flex gap-2 shrink-0\">\n          <Link\n            className=\"bg-gray-100 p-2 rounded-md active:bg-gray-300 hover:bg-gray-200\"\n            to={`/notes/${note.id}/edit`}\n          >\n            Edit\n          </Link>\n          <button\n            className=\"text-sm text-green-100 bg-red-400 p-2 rounded-md active:bg-red-600 hover:bg-red-500\"\n            type=\"button\"\n            onClick={handleDelete}\n          >\n            Delete\n          </button>\n        </div>\n      </di",
+      "createdAt": "2026-10-28T13:45:11.644Z",
+      "hidden": false,
+      "tags": [
+        "code"
+      ],
+      "id": 10
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -17,7 +17,7 @@ export default function LoginPage() {
     setError,
     formState: { errors, isValid },
   } = useForm<LoginFormValues>({
-    mode: "onBlur",
+    mode: "onBlur", // "onChange"
   })
 
   const handleLogin = (data: LoginFormValues) => {

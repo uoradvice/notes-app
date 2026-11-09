@@ -115,11 +115,16 @@ export default function NotesPage() {
           </div>
         ) : (
           notes.map((note) => (
-            <NoteCard
-              key={note.id}
-              note={note}
-              onDelete={handleDelete}
-            />
+            <Link
+              to={`/notes/${note.id}`}
+              className="text-lg font-bold hover:bg-gray-200 rounded-md"
+            >
+              <NoteCard
+                key={note.id}
+                note={note}
+                onDelete={handleDelete}
+              />
+            </Link>
           ))
         )}
       </section>
