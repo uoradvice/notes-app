@@ -1,9 +1,9 @@
 import { Link, useNavigate, useParams } from "react-router"
 import type { Note } from "../types.ts"
 import { useAuthContext } from "../hooks/useAuthContext.tsx"
-import { mapNoteFromDTO } from "../utils.ts"
 import NoteNotFound from "../components/NoteNotFound.tsx"
 import { useQuery } from "@tanstack/react-query"
+import { fetchNote } from "../api.ts"
 
 const localeRu = new Intl.Locale("ru-RU")
 
@@ -15,17 +15,9 @@ export default function NoteViewPage() {
     data: note,
   } = useQuery<Note>({
     queryKey: ["note", id],
-    queryFn: ({ signal }) =>
-      new Promise((resolve) =>
-        setTimeout(resolve, 3000)
-      ).then(() =>
-        fetch(`http://localhost:3000/notes/${id}`, {
-          signal,
-        })
-          .then((res) => res.json())
-          .then(mapNoteFromDTO)
-      ),
+    queryFn: ({ signal }) => fetchNote({signal, id: id!}),
     staleTime: 1000 * 60 * 5,
+    enabled: !!id,
   })
   const { user } = useAuthContext()
   const navigate = useNavigate()
@@ -119,6 +111,5 @@ export default function NoteViewPage() {
         {note.content}
       </p>
     </article>
-
-)
+  )
 }
