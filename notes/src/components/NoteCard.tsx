@@ -1,14 +1,11 @@
-import { Link } from "react-router"
 import type { Note } from "../types.ts"
 
 interface Props {
   note: Note
-  onDelete: (id: string) => void
 }
 
 export default function NoteCard({
   note,
-  onDelete,
 }: Props) {
   return (
     <article
@@ -16,22 +13,6 @@ export default function NoteCard({
     >
       <div className="flex items-center justify-between gap-4">
         {note.title}
-
-        <div className="flex gap-2 shrink-0">
-          <Link
-            className="bg-gray-100 p-2 rounded-md active:bg-gray-300 hover:bg-gray-200"
-            to={`/notes/${note.id}/edit`}
-          >
-            Edit
-          </Link>
-          <button
-            className="text-sm text-green-100 bg-red-400 p-2 rounded-md active:bg-red-600 hover:bg-red-500"
-            type="button"
-            onClick={() => onDelete(note.id)}
-          >
-            Delete
-          </button>
-        </div>
       </div>
 
       <div className="flex gap-2 items-center flex-wrap">
